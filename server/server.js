@@ -11,7 +11,7 @@ app.listen(PORT, '0.0.0.0', () => console.log(`Server on port ${PORT}`));
 const cors = require("cors");
 
 app.use(cors({
-  origin: "*", // or your frontend URL: "https://<your-client>.onrender.com"
+  origin: "https://staffsync-frontend-4eos.onrender.com", 
   credentials: true
 }));
 
