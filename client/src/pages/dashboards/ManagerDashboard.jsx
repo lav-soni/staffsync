@@ -5,6 +5,7 @@ import LatestAnnouncements from "../../components/LatestAnnouncements";
 import useDashboard from "../../hooks/useDashboard";
 import ReportCard from "../../components/ReportCard";
 
+
 export default function ManagerDashboard() {
   const { user } = useSelector((state) => state.auth);
   const { data, error } = useDashboard();
@@ -63,7 +64,7 @@ export default function ManagerDashboard() {
                 <StatCard title="Training Programs" value={data.programCount} color="primary" link="/trainings" />
                 <StatCard title="Trainees In Progress" value={data.trainees["in-progress"]} color="warning" link="/trainings" />
                 <StatCard title="Trainings Completed" value={data.trainees.completed} color="success" link="/trainings" />
-                <StatCard title="Reports" value={data.reportCount} color="warning" link="/reports" />
+                <StatCard title="Reports" value={data.teamSize} color="warning" onClick={() => {const reportSection = window.document.getElementById("reports-section"); reportSection?.scrollIntoView({ behavior: "smooth" ,block:"start", }); }}  />
               </div>
             </section>
 

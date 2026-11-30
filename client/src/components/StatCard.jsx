@@ -92,7 +92,7 @@ const colorStyles = {
   }
 };
 
-export default function StatCard({ title, value, color = "primary", link }) {
+export default function StatCard({ title, value, color = "primary", link, onClick }) {
   const theme = colorStyles[color] || colorStyles.primary;
   const icon = icons[color] || icons.primary;
 
@@ -117,7 +117,7 @@ export default function StatCard({ title, value, color = "primary", link }) {
         <span className="stat-card-number">{value ?? "-"}</span>
       </div>
 
-      {link && (
+      {(link || onClick) && (
         <div className="stat-card-footer">
           <span className="stat-card-link-text">
             <span>View Details</span>
@@ -138,7 +138,21 @@ export default function StatCard({ title, value, color = "primary", link }) {
           {cardContent}
         </Link>
       ) : (
-        cardContent
+        <div
+          onClick={onClick}
+          onKeyDown={(e) => {
+            if (onClick && (e.key === "Enter" || e.key === " ")) {
+              e.preventDefault();
+              onClick();
+            }
+          }}
+          role={onClick ? "button" : undefined}
+          tabIndex={onClick ? 0 : undefined}
+          style={{ cursor: onClick ? "pointer" : "default" }}
+          className="h-100"
+        >
+          {cardContent}
+        </div>
       )}
     </div>
   );

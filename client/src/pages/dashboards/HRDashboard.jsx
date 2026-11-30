@@ -51,7 +51,7 @@ export default function HRDashboard() {
                 <StatCard title="Pending Leaves" value={data.pendingLeaves} color="warning" link="/leaves" />
                 <StatCard title="Training Programs" value={data.trainingCount} color="secondary" link="/trainings" />
                 <StatCard title="Announcements" value={data.announcementCount} color="primary" link="/announcements" />
-                <StatCard title="Reports" value={data.reportCount} color="warning" link="/reports" />
+                <StatCard title="Reports" value={data.totalEmployees} color="warning" onClick={() => {const reportSection = window.document.getElementById("reports-section"); reportSection?.scrollIntoView({ behavior: "smooth" ,block:"start", }); }}  />
               </div>
             </section>
 
@@ -84,9 +84,11 @@ export default function HRDashboard() {
                 })}
               </div>
             </section>
+
             <div className="mt-4">
               <ReportCard />
             </div>
+
             <section>
               <LatestAnnouncements items={data.announcements} />
             </section>
